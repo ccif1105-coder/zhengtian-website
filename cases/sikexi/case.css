@@ -1,0 +1,81 @@
+.sikexi-case {
+  --case-ink: #142a36;
+  --case-muted: #4c636e;
+  --case-line: #d8e6e9;
+  --case-accent: #006e66;
+  --case-panel: #102b38;
+  color: var(--case-ink);
+}
+.sikexi-case h1, .sikexi-case h2, .sikexi-case h3 { letter-spacing: 0; }
+.case-skip { position: absolute; z-index: 100; top: 8px; left: 8px; padding: 10px 16px; background: white; transform: translateY(-150%); }
+.case-skip:focus { transform: none; }
+.case-shell { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+.case-hero { background: #eef6f5; border-bottom: 1px solid var(--case-line); padding: 24px 0 50px; }
+.case-crumb { display: flex; flex-wrap: wrap; gap: 9px; font-size: 13px; color: var(--case-muted); margin-bottom: 38px; }
+.case-crumb a, .case-facts a { color: var(--case-accent); text-decoration: underline; text-underline-offset: 3px; }
+.case-hero-grid { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 44px; align-items: center; }
+.case-kicker { color: var(--case-accent); font-size: 13px; font-weight: 700; margin: 0 0 12px; }
+.case-kicker span { display: inline-block; width: 16px; height: 1px; margin: 0 8px 4px; background: currentColor; }
+.case-heading h1 { font-size: 54px; line-height: 1.14; margin: 0 0 20px; overflow-wrap: anywhere; }
+.case-lead { max-width: 31em; font-size: 17px; color: var(--case-muted); margin: 0 0 26px; line-height: 1.8; }
+.case-jump { display: inline-flex; flex-wrap: wrap; gap: 10px; align-items: center; min-height: 44px; padding: 8px 16px; border-radius: 6px; border: 1px solid #9ac8c0; color: #005a54; font-weight: 700; background: #fff; }
+.case-jump:hover { background: #dcf0ec; }
+.case-dashboard { border-radius: 8px; padding: 23px 25px 26px; background: var(--case-panel); color: #f1fbfc; box-shadow: 0 10px 28px #102b381c; }
+.case-dash-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; border-bottom: 1px solid #3a535e; padding-bottom: 13px; }
+.case-dash-head h2 { font-size: 17px; line-height: 1.4; margin: 0 0 3px; color: #fff; }
+.case-dash-head p, .case-total span, .case-metric small { color: #c0d4da; font-size: 13px; margin: 0; }
+.case-sample-label { flex: none; color: #9cf2d8; font-size: 12px; padding: 3px 8px; border: 1px solid #49736e; border-radius: 4px; }
+.case-total { display: flex; gap: 13px; align-items: baseline; margin: 12px 0 18px; }
+.case-total strong { font-size: 55px; line-height: 1.12; font-variant-numeric: tabular-nums; }
+.case-metric + .case-metric { margin-top: 15px; }
+.case-metric p { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 10px; align-items: baseline; margin: 0 0 6px; font-size: 14px; }
+.case-metric small { margin-inline-start: 6px; }
+.case-metric strong { color: #9cf2d8; font-size: 19px; font-variant-numeric: tabular-nums; }
+.case-recommend strong { color: #a9d4fb; }
+.case-track, .case-track span { display: block; height: 7px; border-radius: 3px; }
+.case-track { background: #3a535e; }
+.case-track span { background: #6cdabc; }
+.case-recommend .case-track span { background: #87b9f0; }
+.case-section { padding-block: 46px; }
+.case-section h2, .case-next h2 { font-size: 32px; margin: 0 0 13px; line-height: 1.27; color: var(--case-ink); }
+.case-section p:not(.case-kicker), .case-next p { margin: 0 0 12px; line-height: 1.75; color: var(--case-muted); }
+.case-split { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 56px; align-items: start; }
+.case-facts { margin: 0; border-top: 1px solid var(--case-line); }
+.case-facts div { display: grid; grid-template-columns: 5em minmax(0, 1fr); gap: 10px; padding: 11px 0; border-bottom: 1px solid var(--case-line); }
+.case-facts dt { color: var(--case-muted); font-size: 14px; }
+.case-facts dd { margin: 0; font-weight: 600; overflow-wrap: anywhere; }
+.case-topics { list-style: none; padding: 0; margin: 19px 0 0; display: flex; flex-wrap: wrap; gap: 7px; }
+.case-topics li { border: 1px solid var(--case-line); border-radius: 4px; padding: 3px 9px; font-size: 13px; background: #fff; }
+.case-band { background: #f0f6f7; border-block: 1px solid var(--case-line); }
+.case-work { counter-reset: case-step; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 0 30px; padding: 0; margin: 25px 0 0; }
+.case-work li { counter-increment: case-step; position: relative; border-top: 1px solid var(--case-line); padding: 15px 0 13px 38px; }
+.case-work li::before { content: counter(case-step, decimal-leading-zero); position: absolute; left: 0; color: var(--case-accent); font-size: 14px; font-weight: 700; }
+.case-work h3, .case-method h3 { margin: 0 0 5px; font-size: 17px; }
+.sikexi-case .case-work p, .sikexi-case .case-method p:last-child, .case-next p { margin-bottom: 0; }
+.case-table { width: 100%; border-collapse: collapse; margin-top: 24px; text-align: left; table-layout: fixed; }
+.case-table caption { text-align: left; margin-bottom: 8px; color: var(--case-muted); font-size: 13px; }
+.case-table th, .case-table td { border-bottom: 1px solid var(--case-line); padding: 11px 14px; overflow-wrap: anywhere; }
+.case-table thead { background: #edf6f4; }
+.case-table th:first-child { width: 52%; }
+.case-table td { font-variant-numeric: tabular-nums; }
+.case-method { margin-top: 22px; padding: 14px 16px; border-left: 3px solid #4eaca1; background: #edf6f4; }
+.case-next { padding-block: 34px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.case-next h2 { font-size: 24px; margin-bottom: 4px; }
+.sikexi-case [id] { scroll-margin-top: 105px; }
+@media (max-width: 920px) {
+  .case-heading h1 { font-size: 44px; }
+  .case-hero-grid, .case-split { gap: 26px; }
+}
+@media (max-width: 690px) {
+  .case-shell { width: calc(100% - 32px); }
+  .case-hero { padding: 17px 0 32px; }
+  .case-crumb { margin-bottom: 24px; }
+  .case-hero-grid, .case-split, .case-work { grid-template-columns: 1fr; }
+  .case-heading h1 { font-size: 36px; margin-bottom: 11px; }
+  .case-lead { font-size: 15px; margin-bottom: 16px; }
+  .case-dashboard { padding: 17px 16px 20px; }
+  .case-section { padding-block: 34px; }
+  .case-section h2 { font-size: 25px; }
+  .case-table th, .case-table td { padding: 9px 7px; font-size: 13px; }
+  .case-next { flex-wrap: wrap; }
+}
