@@ -17,7 +17,11 @@ if (header) {
       toggle.setAttribute("aria-label", open ? "收起导航" : "展开导航");
       toggle.textContent = open ? "\u00d7" : "\u2630";
     };
-    toggle.addEventListener("click", () => setMenuOpen(!header.classList.contains("nav-open")));
+    toggle.addEventListener("click", () => {
+      const open = !header.classList.contains("nav-open");
+      setMenuOpen(open);
+      if (open) nav.querySelector("a[href]")?.focus({ preventScroll: true });
+    });
     nav.addEventListener("click", (event) => {
       if (event.target.closest("a")) setMenuOpen(false);
     });
@@ -30,38 +34,46 @@ if (header) {
         toggle.focus();
       }
     });
-    window.matchMedia("(max-width: 1080px)").addEventListener("change", () => setMenuOpen(false));
+    const compactNav = window.matchMedia("(max-width: 1080px)");
+    if (compactNav.addEventListener) compactNav.addEventListener("change", () => setMenuOpen(false));
+    else compactNav.addListener?.(() => setMenuOpen(false));
     const currentPath = location.pathname.replace(/\/index\.html$/, "/");
-    nav.querySelectorAll("a").forEach((link) => {
-      const linkPath = new URL(link.href).pathname.replace(/\/index\.html$/, "/");
-      if (linkPath === currentPath) link.setAttribute("aria-current", "page");
-    });
+    const links = [...nav.querySelectorAll("a")];
+    const current = links.find(link => new URL(link.href).pathname.replace(/\/index\.html$/, "/") === currentPath);
+    if (current) current.setAttribute("aria-current", "page");
+    else if (!nav.querySelector("[aria-current]")) {
+      const group = /\/(?:articles|topics)\//.test(currentPath) ? "insights.html" :
+        /\/cases\//.test(currentPath) ? "cases.html" : "";
+      if (group) links.find(link => new URL(link.href).pathname.endsWith("/" + group))
+        ?.setAttribute("aria-current", "location");
+    }
     header.appendChild(toggle);
     header.classList.add("has-menu");
   }
+  const measureHeader = () => document.body.style.setProperty("--site-anchor-offset", (header.offsetHeight + 14) + "px");
+  measureHeader();
+  if ("ResizeObserver" in window) new ResizeObserver(measureHeader).observe(header);
+  else window.addEventListener("resize", measureHeader, { passive: true });
   window.addEventListener("scroll", () => {
     const active = window.scrollY > 18;
     header.style.background = active ? "rgba(255, 255, 255, 0.98)" : "rgba(255, 255, 255, 0.92)";
   });
 }
 
-document.querySelectorAll("section, .feature-grid article, .matrix-grid article, .compare-grid article, .timeline div").forEach((el) => {
-  el.classList.add("reveal");
-});
-
-if ("IntersectionObserver" in window) {
-const observer = new IntersectionObserver((entries) => {
-  entries.forEach((entry) => {
-    if (entry.isIntersecting) {
+if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
       entry.target.classList.add("visible");
       observer.unobserve(entry.target);
     }
   });
-}, { threshold: 0, rootMargin: "0px 0px -8% 0px" });
-
-document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
-} else {
-  document.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
+  document.querySelectorAll("section, .feature-grid article, .matrix-grid article, .compare-grid article, .timeline div").forEach(el => {
+    if (el.getBoundingClientRect().top < window.innerHeight ||
+        el.closest(".company-about, .ty-case, .sikexi-case")) return;
+    el.classList.add("reveal");
+    observer.observe(el);
+  });
 }
 
 const articleCatalog = document.querySelector(".knowledge-index");

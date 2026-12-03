@@ -1,0 +1,137 @@
+/* Public page sections, layered after page-specific layouts. */
+body:not(.admin-body) {
+  --polish-ink: #172e44;
+  --polish-text: #4a6277;
+  --polish-line: #d8e5ee;
+  --polish-band: #f2f7fb;
+  --polish-blue: #185ab5;
+  --polish-teal: #166a70;
+}
+body:not(.admin-body) .page-hero:is(.service-hero, .public-cases-hero, .proof-hero, .review-hero) {
+  position: relative;
+  isolation: isolate;
+  min-height: 0;
+  padding-block: 53px 54px;
+  border-bottom: 1px solid var(--polish-line);
+  background: var(--polish-band);
+}
+body:not(.admin-body) .page-hero:is(.service-hero, .public-cases-hero, .proof-hero, .review-hero) h1 {
+  max-width: 21em;
+  margin: 10px 0 12px;
+  color: var(--polish-ink);
+  font-size: 44px;
+  line-height: 1.22;
+  letter-spacing: 0;
+  overflow-wrap: anywhere;
+}
+body:not(.admin-body) .page-hero:is(.service-hero, .public-cases-hero, .proof-hero, .review-hero) p:not(.eyebrow) {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--polish-text);
+}
+body:not(.admin-body) .page-hero:is(.service-hero, .public-cases-hero, .proof-hero, .review-hero) .eyebrow {
+  color: var(--polish-teal);
+}
+body:not(.admin-body) .public-hero-actions, body:not(.admin-body) .proof-hero .hero-actions {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 20px 0 0;
+}
+body:not(.admin-body) .public-hero-actions .button, body:not(.admin-body) .proof-hero .hero-actions .button { margin: 0; }
+body:not(.admin-body) .page-hero.service-hero { background: #edf4fa; }
+.service-hero::after {
+  position: absolute; z-index: -1; inset: 0; pointer-events: none; content: "";
+  background: url("./assets/about-optics.webp") right center / auto 147% no-repeat;
+  mask-image: linear-gradient(to right, transparent 48%, #000 76%);
+}
+body:not(.admin-body) .page-hero.service-hero > p:not(.eyebrow) { max-width: 35em; }
+body:not(.admin-body) .page-hero.service-hero h1 { max-width: 15.5em; }
+body:not(.admin-body) .page-hero.service-hero h1 > span { display: block; }
+body:not(.admin-body) .page-hero.public-cases-hero { background: #eef7f7; }
+body:not(.admin-body) .page-hero.proof-hero { background: #edf5fc; }
+body:not(.admin-body) .page-hero.review-hero { display: block; background: #f1f7f7; }
+body:not(.admin-body) .review-hero-copy { max-width: 900px; }
+body:not(.admin-body) .review-hero-board {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px;
+  margin: 25px 0 0; padding: 14px 0 0;
+  border: 0; border-top: 1px solid #c9e0df; border-radius: 0; background: none; box-shadow: none;
+}
+body:not(.admin-body) .review-hero-board div {
+  display: block; min-height: 0; padding: 1px 12px; border: 0; border-left: 2px solid #a1c7c8;
+  border-radius: 0; background: none; box-shadow: none;
+}
+body:not(.admin-body) .review-hero-board span { color: var(--polish-teal); margin-right: 8px; font-weight: 750; }
+body:not(.admin-body) .review-hero-board p { margin: 2px 0 0; }
+body:not(.admin-body) :is(.preview-process, .service-plans, .service-principles, .public-case-list, .proof-evidence-section, .proof-method-section, .review-section, .review-principles) {
+  padding-block: 48px;
+}
+body:not(.admin-body) :is(.service-plans, .public-case-list, .proof-method-section, .review-principles) {
+  background: var(--polish-band); border-block: 1px solid var(--polish-line);
+}
+body:not(.admin-body) .preview-process .section-head h2 { max-width: 26em; text-wrap: balance; }
+.preview-steps {
+  --step-gap: 23px;
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px var(--step-gap);
+  border: 0; margin: 24px 0 0; padding: 0;
+}
+.preview-steps li { position: relative; padding: 0; }
+.preview-steps li:not(:last-child)::before {
+  position: absolute; top: 17px; left: 35px; right: calc(-1 * var(--step-gap));
+  height: 1px; background: #a8c8de; content: "";
+}
+.preview-steps li > span {
+  display: inline-grid; place-items: center; position: relative; width: 35px; height: 35px;
+  color: #1e5e9f; background: #edf5fb; border: 1px solid #b7d4e8; border-radius: 6px;
+}
+.preview-steps h3 { color: var(--polish-ink); margin: 10px 0 3px; }
+.preview-steps p { margin: 0; color: var(--polish-text); max-width: 25em; }
+body.solutions-preview .solution-plan-list article {
+  padding: 23px; border: 1px solid var(--polish-line); border-top: 3px solid #7aadd5;
+  border-radius: 6px; background: #fff; box-shadow: none; min-width: 0;
+}
+body.solutions-preview .solution-plan-list article:nth-child(even) { border-top-color: #7abbb7; }
+body.solutions-preview .plan-facts > div {
+  grid-template-columns: minmax(58px, 5em) minmax(0, 1fr); gap: 8px;
+  border-top: 1px solid #e1eaf0; padding: 10px 0;
+}
+body.solutions-preview .plan-facts dt { color: var(--polish-teal); }
+body.solutions-preview .plan-facts dd { color: var(--polish-text); overflow-wrap: anywhere; }
+.public-case-list .case-feature, body.home-page .home-evidence .case-feature {
+  min-height: 74px; background: #fff; border-color: #cddfe8; border-inline-start: 3px solid #66a4c8;
+}
+.public-case-list .case-feature:hover, body.home-page .home-evidence .case-feature:hover {
+  background: #f0f8fb; border-color: #86b9d2;
+}
+body:not(.admin-body) :is(.case-grid, .proof-method-grid, .review-principles-grid) > article {
+  border-top: 2px solid #a2bdcf;
+}
+body:not(.admin-body) .proof-evidence-grid .result-card, body.cases-preview .result-card, body:not(.admin-body) .review-card {
+  border-color: var(--polish-line); border-radius: 6px; box-shadow: none;
+}
+.case-report-error .case-report-fallback-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 16px; }
+.case-report-fallback-links a { color: var(--polish-blue); text-decoration: underline; text-underline-offset: 3px; }
+body.article-hub .compact-knowledge-hero { background: #edf5fa; padding-block: 52px 48px; }
+body.article-hub .editorial-featured, body.article-hub .knowledge-index { padding-block: 48px; }
+body.home-page .service-path-grid { border-color: #c9dce8; }
+body.home-page .hero { background: #eef5fa; }
+.company-about #client-cases, body:is(.ty-case, .sikexi-case) .footer { border-top: 1px solid var(--polish-line); }
+body:not(.admin-body) .footer { border-top: 1px solid var(--polish-line); }
+@media (max-width: 980px) {
+  .service-hero::after { opacity: .48; }
+  .preview-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .preview-steps li:nth-child(2)::before { content: none; }
+}
+@media (max-width: 760px) {
+  body:not(.admin-body) .page-hero:is(.service-hero, .public-cases-hero, .proof-hero, .review-hero) { padding-block: 32px 34px; }
+  body:not(.admin-body) .page-hero:is(.service-hero, .public-cases-hero, .proof-hero, .review-hero) h1 { font-size: 33px; }
+  body:not(.admin-body) .page-hero:is(.service-hero, .public-cases-hero, .proof-hero, .review-hero) p:not(.eyebrow) { font-size: 15px; }
+  body:not(.admin-body) :is(.preview-process, .service-plans, .service-principles, .public-case-list, .proof-evidence-section, .proof-method-section, .review-section, .review-principles) { padding-block: 31px; }
+  body:not(.admin-body) .review-hero-board { grid-template-columns: 1fr; gap: 10px; margin-top: 16px; }
+  body.solutions-preview .solution-plan-list article { padding: 15px; }
+  .service-hero::after { content: none; }
+  body.article-hub .compact-knowledge-hero, body.article-hub .editorial-featured, body.article-hub .knowledge-index { padding-block: 34px; }
+}
+@media (max-width: 380px) {
+  body:not(.admin-body) .page-hero:is(.service-hero, .public-cases-hero, .proof-hero, .review-hero) h1 { font-size: 29px; }
+  body:not(.admin-body) .page-hero.service-hero h1 { font-size: 27px; }
+  .public-hero-actions .button { padding-inline: 12px; }
+  .preview-steps { --step-gap: 14px; }
+}

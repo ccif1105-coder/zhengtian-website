@@ -110,7 +110,21 @@
       root.dataset.state = "ready";
     })
     .catch(() => {
-      content.replaceChildren(create("p", "case-report-error", "案例数据正在整理中"));
+      const message = create("p", "", location.protocol === "file:"
+        ? "本地文件预览不加载数据面板，可查看已公开的案例记录。"
+        : "数据面板暂时无法加载，可查看已公开的案例记录。");
+      const links = create("div", "case-report-fallback-links");
+      for (const [title, path] of [
+        ["思可希案例", "./cases/sikexi/index.html"],
+        ["瞳影摄影案例", "./cases/tongying/index.html"]
+      ]) {
+        const link = create("a", "", title);
+        link.href = path;
+        links.append(link);
+      }
+      const fallback = create("div", "case-report-error");
+      fallback.append(message, links);
+      content.replaceChildren(fallback);
       root.dataset.state = "error";
     });
 })();

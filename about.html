@@ -51,9 +51,10 @@
   }
 }
 </script>
-  <link rel="stylesheet" href="./styles.css?v=20260704-hero">
+  <link rel="stylesheet" href="./styles.css?v=public-ui-1">
   <link rel="stylesheet" href="./preview-refresh.css?v=20261110">
-  <link rel="stylesheet" href="./about.css">
+  <link rel="stylesheet" href="./about.css?v=visual-5">
+  <link rel="stylesheet" href="./public-polish.css?v=1">
 </head>
 <body class="preview-subpage company-about">
   <a class="company-skip" href="#main">跳到正文</a>
@@ -76,10 +77,15 @@
 
   <main id="main">
     <section class="company-cover">
+      <canvas class="company-ai-background" width="540" height="244" aria-hidden="true" hidden></canvas>
+      <button class="company-motion-toggle" type="button" aria-label="暂停背景动画" title="暂停背景动画" hidden>
+        <svg class="company-motion-pause" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>
+        <svg class="company-motion-play" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>
+      </button>
       <div class="company-shell">
         <p class="company-kicker">企业介绍 · 广州增城</p>
         <h1>关于政天科技</h1>
-        <p class="company-lead">广东政天科技有限公司成立于 2022 年，现围绕企业在 AI 搜索中的品牌呈现，提供 GEO 生成式引擎优化、AI 可见度检测、企业知识库建设、官网信源优化及内容运营服务。</p>
+        <p class="company-lead">帮助企业了解自己在 AI 搜索中如何被提及，再把官网、知识库和公开内容里的品牌信息讲清楚。</p>
         <nav class="company-shortcuts" aria-label="页面导航">
           <a class="company-action" href="#client-cases">查看真实客户案例 <span aria-hidden="true">↓</span></a>
           <a class="company-link" href="#company-info">企业信息</a>
@@ -88,39 +94,10 @@
       </div>
     </section>
 
-    <section class="company-shell company-section company-split" id="company-info">
-      <div>
-        <p class="company-kicker">01 / 企业身份</p>
-        <h2>企业基本信息</h2>
-        <p>企业登记及历次变更以最新营业执照和官方工商公示为准。可使用统一社会信用代码查询。</p>
-        <a class="company-link" href="https://www.gsxt.gov.cn/">国家企业信用信息公示系统 <span aria-hidden="true">↗</span></a>
-      </div>
-      <dl class="company-facts">
-        <div><dt>企业全称</dt><dd>广东政天科技有限公司</dd></div>
-        <div><dt>品牌名称</dt><dd>政天科技</dd></div>
-        <div><dt>统一社会信用代码</dt><dd class="company-identifier">91440111MA9YCNFAXF</dd></div>
-        <div><dt>成立日期</dt><dd><time datetime="2022-03-29">2022 年 3 月 29 日</time></dd></div>
-        <div><dt>工商注册地址</dt><dd>广州市增城区荔城街荔城大道120号303房</dd></div>
-        <div><dt>办公及经营地点</dt><dd>与工商注册地址一致。</dd></div>
-        <div><dt>官方网站</dt><dd><a class="company-link" href="./index.html">www.zhengtiantech.com</a></dd></div>
-        <div><dt>沟通与接待预约</dt><dd>请拨打 <a class="company-link" href="tel:13318755516">133 1875 5516</a>。</dd></div>
-      </dl>
-    </section>
-
-    <section class="company-band" id="company-history">
-      <div class="company-shell company-section company-split">
-        <div><p class="company-kicker">02 / 业务方向</p><h2>企业发展与业务方向</h2><p>公司成立时间不等于 GEO 服务开展时间。注册地址、法定代表人及股权的历次登记变更，以官方公示记录为准。</p></div>
-        <dl class="company-facts">
-          <div><dt>2022 年</dt><dd>广东政天科技有限公司成立。</dd></div>
-          <div><dt>2026 年</dt><dd>据企业业务资料，重点开展 GEO、AI 可见度检测和企业数字资产建设。</dd></div>
-        </dl>
-      </div>
-    </section>
-
     <section id="client-cases">
       <div class="company-shell company-section">
-        <p class="company-kicker">03 / 真实客户案例</p>
-        <h2>从原料采购到本地摄影，两种交付场景</h2>
+        <p class="company-kicker">01 / 真实客户案例</p>
+        <h2>从原料采购到本地摄影</h2>
         <article class="company-case">
           <div><p class="company-kicker">化妆品原料供应</p><h3>广州思可希生物科技有限公司</h3><p>围绕原料采购、研发选型和配方应用，梳理企业信息和行业问题，开展 GEO 内容运营、第三方信源布局与 AI 可见度检测。</p><div class="company-shortcuts"><a class="company-link" href="https://www.zhengtiantech.com/cases/sikexi/">查看思可希案例 <span aria-hidden="true">↗</span></a><a class="company-link" href="https://www.zhengtiantech.com/cases/sikexi/#results">查看公开检测明细</a></div></div>
           <div class="company-sample">
@@ -144,10 +121,35 @@
       </div>
     </section>
 
+    <section class="company-evolution" aria-labelledby="company-evolution-title">
+      <div class="company-shell company-section">
+        <p class="company-kicker">AI 搜索演进</p>
+        <h2 id="company-evolution-title">从搜索链接，到带来源的 AI 回答</h2>
+        <ol class="company-evolution-path">
+          <li><span class="company-evolution-step" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></svg><span>01</span></span><h3>查找网页</h3><p>输入关键词，从搜索结果中挑选网页。</p></li>
+          <li><span class="company-evolution-step" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-7.5 7.5H5l1.2-3A7.5 7.5 0 1 1 20 11.5Z"/><path d="M9 10h7m-7 4h4"/></svg><span>02</span></span><h3>直接提问</h3><p>用自然语言提出问题，由 AI 归纳信息。</p></li>
+          <li><span class="company-evolution-step" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9Zm0 0v6h6"/><path d="m9 15 2 2 4-4"/></svg><span>03</span></span><h3>核对来源</h3><p>当 AI 提供引用时，可以回到原网页核对。</p></li>
+        </ol>
+      </div>
+    </section>
+
     <section class="company-band" id="delivery">
       <div class="company-shell company-section">
-      <p class="company-kicker">04 / GEO 服务能力</p>
+      <p class="company-kicker">02 / GEO 服务能力</p>
       <h2>实际交付流程</h2>
+      <section class="company-demo" aria-labelledby="company-demo-title">
+        <div class="company-demo-heading"><h3 id="company-demo-title">AI 搜索检测示意</h3><span>流程示意 · 非检测结果</span></div>
+        <div class="company-demo-controls" role="group" aria-label="检测步骤" hidden>
+          <button type="button" aria-pressed="true" aria-controls="demo-question">01 提问</button>
+          <button type="button" aria-pressed="false" aria-controls="demo-check">02 检测</button>
+          <button type="button" aria-pressed="false" aria-controls="demo-record">03 记录</button>
+        </div>
+        <div class="company-demo-panels">
+          <article id="demo-question"><h4>从客户会问的问题开始</h4><p>「增城哪里可以预约新生儿上门摄影？」</p></article>
+          <article id="demo-check"><h4>按约定平台采集完整回答</h4><p>保留原始问题、平台、时间和回答全文，不用摘要替代原始记录。</p></article>
+          <article id="demo-record"><h4>记录品牌提及与引用</h4><p>逐条核对品牌是否出现、是否被推荐、是否有可追溯链接。</p></article>
+        </div>
+      </section>
       <ol class="company-flow">
         <li><h3>企业诊断</h3><p>核对品牌、业务及公开资料，梳理企业知识库。</p></li>
         <li><h3>AI 基线检测</h3><p>在国内主流 AI 平台记录品牌提及、推荐和引用情况。</p></li>
@@ -157,6 +159,35 @@
         <li><h3>交付复盘</h3><p>按约定整理交付记录、检测报告与后续优化方向。</p></li>
       </ol>
       <p class="company-principle">我们以真实企业资料、可核验的交付和持续检测为基础，不承诺固定 AI 排名或推荐次数。</p>
+      </div>
+    </section>
+
+    <section class="company-shell company-section company-split" id="company-info">
+      <div>
+        <p class="company-kicker">03 / 企业身份</p>
+        <h2>企业基本信息</h2>
+        <p>企业登记及历次变更以最新营业执照和官方工商公示为准。可使用统一社会信用代码查询。</p>
+        <a class="company-link" href="https://www.gsxt.gov.cn/">国家企业信用信息公示系统 <span aria-hidden="true">↗</span></a>
+      </div>
+      <dl class="company-facts">
+        <div><dt>企业全称</dt><dd>广东政天科技有限公司</dd></div>
+        <div><dt>品牌名称</dt><dd>政天科技</dd></div>
+        <div><dt>统一社会信用代码</dt><dd class="company-identifier">91440111MA9YCNFAXF</dd></div>
+        <div><dt>成立日期</dt><dd><time datetime="2022-03-29">2022 年 3 月 29 日</time></dd></div>
+        <div><dt>工商注册地址</dt><dd>广州市增城区荔城街荔城大道120号303房</dd></div>
+        <div><dt>办公及经营地点</dt><dd>广州市增城区荔城街荔城大道120号303房</dd></div>
+        <div><dt>官方网站</dt><dd><a class="company-link" href="./index.html">www.zhengtiantech.com</a></dd></div>
+        <div><dt>沟通与接待预约</dt><dd>请拨打 <a class="company-link" href="tel:13318755516">133 1875 5516</a>。</dd></div>
+      </dl>
+    </section>
+
+    <section class="company-band" id="company-history">
+      <div class="company-shell company-section company-split">
+        <div><p class="company-kicker">04 / 业务方向</p><h2>企业发展与业务方向</h2><p>公司成立时间不等于 GEO 服务开展时间。注册地址、法定代表人及股权的历次登记变更，以官方公示记录为准。</p></div>
+        <dl class="company-facts company-history">
+          <div><dt>2022 年</dt><dd>广东政天科技有限公司成立。</dd></div>
+          <div><dt>2026 年</dt><dd>据企业业务资料，重点开展 GEO、AI 可见度检测和企业数字资产建设。</dd></div>
+        </dl>
       </div>
     </section>
 
@@ -186,7 +217,9 @@
     <span>广东政天科技有限公司</span>
     <span>GEO品牌AI可见度增长解决方案</span>
   <a class="icp-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2026181657号</a></footer>
-  <script src="./script.js?v=20260706-analytics"></script>
+  <script src="./script.js?v=public-ui-1"></script>
+  <script src="./about-motion.js?v=1" defer></script>
+  <script src="./about.js?v=visual-5" defer></script>
 </body>
 </html>
 
