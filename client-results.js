@@ -115,7 +115,7 @@
         : "数据面板暂时无法加载，可查看已公开的案例记录。");
       const links = create("div", "case-report-fallback-links");
       for (const [title, path] of [
-        ["思可希案例", "./cases/sikexi/index.html"],
+        ["某原料供应商案例", "./cases/ingredient-supplier/index.html"],
         ["瞳影摄影案例", "./cases/tongying/index.html"]
       ]) {
         const link = create("a", "", title);

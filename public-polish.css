@@ -112,7 +112,7 @@ body.article-hub .compact-knowledge-hero { background: #edf5fa; padding-block: 5
 body.article-hub .editorial-featured, body.article-hub .knowledge-index { padding-block: 48px; }
 body.home-page .service-path-grid { border-color: #c9dce8; }
 body.home-page .hero { background: #eef5fa; }
-.company-about #client-cases, body:is(.ty-case, .sikexi-case) .footer { border-top: 1px solid var(--polish-line); }
+.company-about #client-cases, body:is(.ty-case, .ingredient-case) .footer { border-top: 1px solid var(--polish-line); }
 body:not(.admin-body) .footer { border-top: 1px solid var(--polish-line); }
 @media (max-width: 980px) {
   .service-hero::after { opacity: .48; }

@@ -5401,7 +5401,7 @@ body.home-page .knowledge-entry p:not(.eyebrow) { color: #64707b; font-size: 15p
   body:not(.admin-body) .contact h2 { font-size: 26px; }
   body:not(.admin-body) .footer { padding: 24px 20px; }
 }
-body:is(.ty-case, .sikexi-case) main .reveal { opacity: 1; transform: none; transition: none; }
+body:is(.ty-case, .ingredient-case) main .reveal { opacity: 1; transform: none; transition: none; }
 body:not(.admin-body) :is(main[id], main [id]) { scroll-margin-top: var(--site-anchor-offset, 110px); }
 body:not(.admin-body) .article-page .article-header { padding-block: 38px 36px; }
 body:not(.admin-body) .article-page .article-header h1 { font-size: 46px; line-height: 1.22; letter-spacing: 0; overflow-wrap: anywhere; }

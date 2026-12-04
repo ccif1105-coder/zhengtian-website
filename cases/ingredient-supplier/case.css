@@ -1,4 +1,4 @@
-.sikexi-case {
+.ingredient-case {
   --case-ink: #142a36;
   --case-muted: #4c636e;
   --case-line: #d8e6e9;
@@ -6,7 +6,7 @@
   --case-panel: #102b38;
   color: var(--case-ink);
 }
-.sikexi-case h1, .sikexi-case h2, .sikexi-case h3 { letter-spacing: 0; }
+.ingredient-case h1, .ingredient-case h2, .ingredient-case h3 { letter-spacing: 0; }
 .case-skip { position: absolute; z-index: 100; top: 8px; left: 8px; padding: 10px 16px; background: white; transform: translateY(-150%); }
 .case-skip:focus { transform: none; }
 .case-shell { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
@@ -51,7 +51,7 @@
 .case-work li { counter-increment: case-step; position: relative; border-top: 1px solid var(--case-line); padding: 15px 0 13px 38px; }
 .case-work li::before { content: counter(case-step, decimal-leading-zero); position: absolute; left: 0; color: var(--case-accent); font-size: 14px; font-weight: 700; }
 .case-work h3, .case-method h3 { margin: 0 0 5px; font-size: 17px; }
-.sikexi-case .case-work p, .sikexi-case .case-method p:last-child, .case-next p { margin-bottom: 0; }
+.ingredient-case .case-work p, .ingredient-case .case-method p:last-child, .case-next p { margin-bottom: 0; }
 .case-table { width: 100%; border-collapse: collapse; margin-top: 24px; text-align: left; table-layout: fixed; }
 .case-table caption { text-align: left; margin-bottom: 8px; color: var(--case-muted); font-size: 13px; }
 .case-table th, .case-table td { border-bottom: 1px solid var(--case-line); padding: 11px 14px; overflow-wrap: anywhere; }
@@ -61,7 +61,7 @@
 .case-method { margin-top: 22px; padding: 14px 16px; border-left: 3px solid #4eaca1; background: #edf6f4; }
 .case-next { padding-block: 34px; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .case-next h2 { font-size: 24px; margin-bottom: 4px; }
-.sikexi-case [id] { scroll-margin-top: 105px; }
+.ingredient-case [id] { scroll-margin-top: 105px; }
 @media (max-width: 920px) {
   .case-heading h1 { font-size: 44px; }
   .case-hero-grid, .case-split { gap: 26px; }

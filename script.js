@@ -70,7 +70,7 @@ if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: re
   });
   document.querySelectorAll("section, .feature-grid article, .matrix-grid article, .compare-grid article, .timeline div").forEach(el => {
     if (el.getBoundingClientRect().top < window.innerHeight ||
-        el.closest(".company-about, .ty-case, .sikexi-case")) return;
+        el.closest(".company-about, .ty-case, .ingredient-case")) return;
     el.classList.add("reveal");
     observer.observe(el);
   });
