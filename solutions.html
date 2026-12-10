@@ -40,6 +40,7 @@
   <link rel="stylesheet" href="./styles.css?v=public-ui-1">
   <link rel="stylesheet" href="./preview-refresh.css?v=20261110">
   <link rel="stylesheet" href="./public-polish.css?v=1">
+  <link rel="stylesheet" href="./showcase.css?v=1">
 </head>
 <body class="preview-subpage solutions-preview">
   <header class="site-header">
@@ -64,17 +65,53 @@
       <p class="eyebrow">GEO品牌AI可见度增长解决方案</p>
       <h1><span>从了解现状，</span><span>到持续建设品牌可见度</span></h1>
       <p>无论企业希望自主运营，还是需要团队协助，政天都从真实业务出发，结合系统、内容和服务，规划适合的 GEO 落地方式。</p>
-      <div class="public-hero-actions"><a class="button primary" href="./index.html#contact">获取方案建议</a><a class="button secondary" href="#plans">查看合作方案 <span aria-hidden="true">↓</span></a></div>
+      <div class="public-hero-actions"><a class="button primary" href="./index.html#contact">获取方案建议</a><a class="button secondary" href="#process">查看交付流程 <span aria-hidden="true">↓</span></a><a class="showcase-link" href="#plans">查看合作方案</a></div>
     </section>
 
-    <section class="section preview-process" aria-labelledby="process-title">
+    <section class="section preview-process" id="process" aria-labelledby="process-title">
       <div class="section-head"><p class="eyebrow">服务流程</p><h2 id="process-title">从一次诊断开始，逐步建立品牌信息</h2><p>以企业实际业务和客户问题为基础，按约定范围推进与复盘。</p></div>
-      <ol class="preview-steps">
-        <li><span>01</span><h3>了解现状</h3><p>梳理业务和目标问题，查看品牌在约定平台中的回答情况。</p></li>
-        <li><span>02</span><h3>梳理资料</h3><p>整理企业介绍、服务信息与案例，明确内容方向。</p></li>
-        <li><span>03</span><h3>建设内容</h3><p>围绕客户问题规划内容，并按合作方式开展执行。</p></li>
-        <li><span>04</span><h3>复测复盘</h3><p>记录阶段性回答表现，结合结果调整后续方向。</p></li>
-      </ol>
+      <div class="delivery-showcase" data-delivery-showcase>
+        <div class="delivery-tabs" role="tablist" aria-label="GEO 交付步骤" hidden>
+          <button id="delivery-tab-diagnosis" type="button" role="tab" aria-selected="true" aria-controls="delivery-diagnosis"><span aria-hidden="true">01</span>了解现状</button>
+          <button id="delivery-tab-materials" type="button" role="tab" aria-selected="false" aria-controls="delivery-materials" tabindex="-1"><span aria-hidden="true">02</span>梳理资料</button>
+          <button id="delivery-tab-content" type="button" role="tab" aria-selected="false" aria-controls="delivery-content" tabindex="-1"><span aria-hidden="true">03</span>建设内容</button>
+          <button id="delivery-tab-review" type="button" role="tab" aria-selected="false" aria-controls="delivery-review" tabindex="-1"><span aria-hidden="true">04</span>复测复盘</button>
+        </div>
+        <div class="delivery-panels">
+          <article class="delivery-panel" id="delivery-diagnosis">
+            <div><p class="delivery-kicker">01 / 基线检测</p><h3>先看 AI 现在怎么回答</h3><p>从客户会问的问题开始，记录各平台怎么描述企业、是否提到品牌，以及给出了哪些来源。</p></div>
+            <dl class="delivery-sample" aria-label="基线记录示意">
+              <div><dt>记录示意</dt><dd>基线检测表</dd></div>
+              <div><dt>问题示例</dt><dd>增城哪里可以预约新生儿上门摄影？</dd></div>
+              <div><dt>记录字段</dt><dd>平台、检测日期、原始回答、品牌提及、引用来源</dd></div>
+            </dl>
+          </article>
+          <article class="delivery-panel" id="delivery-materials">
+            <div><p class="delivery-kicker">02 / 资料清单</p><h3>把企业信息核对清楚</h3><p>把企业介绍、服务范围和已授权案例整理成一份事实清单，区分哪些资料可以公开，哪些还需要确认。</p></div>
+            <dl class="delivery-sample" aria-label="资料清单示意">
+              <div><dt>记录示意</dt><dd>企业资料清单</dd></div>
+              <div><dt>核对内容</dt><dd>上门服务区域、拍摄类型、预约方式</dd></div>
+              <div><dt>参考信源</dt><dd>官网服务页、公开指南、企业确认的服务资料</dd></div>
+            </dl>
+          </article>
+          <article class="delivery-panel" id="delivery-content">
+            <div><p class="delivery-kicker">03 / 内容规划</p><h3>把客户问题写成能查到的答案</h3><p>按客户问题安排官网服务页、常见问答和公开文章。先回答具体问题，再补充服务条件和核验入口。</p></div>
+            <dl class="delivery-sample" aria-label="内容提纲示意">
+              <div><dt>提纲示意</dt><dd>新生儿上门摄影预约指南</dd></div>
+              <div><dt>内容顺序</dt><dd>服务区域 → 预约前准备 → 确认拍摄安排</dd></div>
+              <div><dt>审稿重点</dt><dd>信息是否属实，服务条件是否写清楚</dd></div>
+            </dl>
+          </article>
+          <article class="delivery-panel" id="delivery-review">
+            <div><p class="delivery-kicker">04 / 复测记录</p><h3>按约定口径复测并记录</h3><p>保留检测日期、题库、平台与分母。两次样本口径不一致时，分开记录，不计算增长幅度。</p><a class="showcase-link" href="./cases/ingredient-supplier/index.html#results">查看真实检测明细 <span aria-hidden="true">↗</span></a></div>
+            <dl class="delivery-sample" aria-label="复测记录示意">
+              <div><dt>记录示意</dt><dd>复测与复盘表</dd></div>
+              <div><dt>核对字段</dt><dd>有效回答数、品牌提及、推荐情况、引用来源</dd></div>
+              <div><dt>下一步</dt><dd>按仍有缺口的问题调整资料和内容</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
     </section>
 
     <section class="section service-plans" id="plans">
@@ -148,6 +185,7 @@
     <span>GEO品牌AI可见度增长解决方案</span>
   <a class="icp-link" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">粤ICP备2026181657号</a></footer>
   <script src="./script.js?v=public-ui-1"></script>
+  <script src="./solutions-demo.js?v=1" defer></script>
 </body>
 </html>
 
