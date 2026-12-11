@@ -10,11 +10,12 @@ body.home-page .section.home-case-spotlight {
 }
 .showcase-link:hover { color: #123f6a; }
 .spotlight-grid {
-  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-block: 1px solid #dce8ef;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--polish-frame-gap);
 }
-.spotlight-case { min-width: 0; padding: 18px 24px 17px 0; }
-.spotlight-case + .spotlight-case { padding-inline: 24px 0; border-inline-start: 1px solid #dce8ef; }
+.spotlight-case { display: flex; flex-direction: column; padding: 21px 22px 19px; }
+body.home-page .spotlight-grid > .spotlight-case { border-top: 2px solid #83abc9; }
+body.home-page .spotlight-case + .spotlight-case { border-top-color: #80b5b4; }
+.spotlight-case > .showcase-link { align-self: flex-start; margin-top: auto; padding-top: 4px; }
 .spotlight-case h3 { font-size: 24px; line-height: 1.28; letter-spacing: 0; margin: 0 0 7px; }
 .spotlight-case p { color: #465e72; margin: 0 0 11px; line-height: 1.72; }
 .spotlight-case .spotlight-industry { color: #226d72; font-size: 13px; font-weight: 700; margin-bottom: 5px; }
@@ -43,7 +44,7 @@ body.home-page .section.geo-explainer {
 .geo-comparison > div { display: grid; grid-template-columns: 3.4em minmax(0, 1fr); gap: 8px; padding: 8px 0; border-bottom: 1px solid #d5e4ed; }
 .geo-comparison dt { color: #1b6570; font-weight: 700; }
 .geo-comparison dd { margin: 0; color: #465e72; }
-.geo-example { padding-inline-start: 18px; border-inline-start: 2px solid #9cc5d3; }
+.geo-example { align-self: start; padding: var(--polish-frame-pad); }
 .geo-example-label { color: #226d72; font-size: 13px; font-weight: 700; margin: 0 0 6px; }
 .geo-example blockquote { color: #213e57; font-weight: 700; font-size: 19px; margin: 0 0 9px; overflow-wrap: anywhere; }
 .geo-example-steps { margin: 0 0 9px; padding-inline-start: 21px; }
@@ -51,8 +52,8 @@ body.home-page .section.geo-explainer {
 .geo-limit { margin: 0 0 8px; font-size: 13px; }
 .public-hero-actions .showcase-link { min-height: 44px; padding-inline: 4px; }
 .delivery-showcase {
-  max-width: 1120px; border: 1px solid #d5e4ed;
-  border-radius: 8px; background: #f7fafc;
+  max-width: 1120px; border: 1px solid var(--polish-frame-line);
+  border-radius: var(--polish-frame-radius); background: #f7fafc; box-shadow: var(--polish-frame-shadow);
 }
 .delivery-tabs:not([hidden]) { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-bottom: 1px solid #d5e4ed; }
 .delivery-tabs button {
@@ -60,8 +61,8 @@ body.home-page .section.geo-explainer {
   border: 0; border-bottom: 2px solid transparent; background: #eef5f9;
   color: #364f66; padding: 8px 7px; font: inherit; font-size: 15px; font-weight: 680;
 }
-.delivery-tabs button:first-child { border-start-start-radius: 7px; }
-.delivery-tabs button:last-child { border-start-end-radius: 7px; }
+.delivery-tabs button:first-child { border-start-start-radius: calc(var(--polish-frame-radius) - 1px); }
+.delivery-tabs button:last-child { border-start-end-radius: calc(var(--polish-frame-radius) - 1px); }
 .delivery-tabs button + button { border-inline-start: 1px solid #d9e6ee; }
 .delivery-tabs button span { font-size: 12px; color: #2a6f80; font-variant-numeric: tabular-nums; }
 .delivery-tabs button:hover { background: #e5f0f8; }
@@ -92,18 +93,16 @@ body.home-page .section.geo-explainer {
   body.home-page .section.geo-explainer { padding-block: 29px; }
   .geo-explainer-layout { grid-template-columns: 1fr; gap: 21px; }
   .geo-explainer h2 { font-size: 26px; }
-  .geo-example { padding-inline-start: 11px; }
   body.home-page .section.home-case-spotlight { padding-block: 28px; }
   .spotlight-grid { grid-template-columns: 1fr; }
-  .spotlight-case, .spotlight-case + .spotlight-case { padding: 15px 0; border-inline: 0; }
-  .spotlight-case + .spotlight-case { border-top: 1px solid #dce8ef; }
+  .spotlight-case { padding: 16px; }
   .spotlight-case h3 { font-size: 21px; }
   .delivery-panel { grid-template-columns: 1fr; gap: 10px; padding: 15px 12px; }
 }
 @media (max-width: 470px) {
   .delivery-tabs:not([hidden]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .delivery-tabs button { min-height: 44px; font-size: 14px; }
-  .delivery-tabs button:nth-child(2) { border-start-end-radius: 7px; }
+  .delivery-tabs button:nth-child(2) { border-start-end-radius: calc(var(--polish-frame-radius) - 1px); }
   .delivery-tabs button:last-child { border-start-end-radius: 0; }
   .delivery-tabs button:nth-child(3) { border-inline-start: 0; }
 }
