@@ -1,3 +1,16 @@
+body.home-page .section.service-paths {
+  padding-block: 30px 34px;
+  border-bottom: 1px solid var(--polish-line);
+  background: #f7fafc;
+}
+body.home-page .service-paths .section-head { margin-bottom: 17px; }
+body.home-page .service-path-grid > article { border-top: 2px solid #83abc9; }
+body.home-page .service-path-grid > .media-service-path { border-top-color: #80b5b4; }
+.service-path-grid .path-number { color: var(--polish-blue); }
+.service-path-grid .media-service-path .path-number { color: var(--polish-teal); }
+.service-path-grid .service-path h3 { margin: 6px 0; }
+.service-path-grid .service-path > a { text-decoration: underline; text-underline-offset: 4px; }
+.service-path-grid .service-path > a:hover { color: #164988; }
 body.home-page .section.home-case-spotlight {
   padding-block: 38px 40px;
   border-bottom: 1px solid #dce8ef;

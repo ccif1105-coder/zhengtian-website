@@ -1,0 +1,112 @@
+body.media-service-page .page-hero.media-hero > p { max-width: 36em; }
+.media-crumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  color: var(--polish-text);
+  font-size: 13px;
+}
+.media-crumb a { color: var(--polish-blue); text-decoration: underline; text-underline-offset: 3px; }
+body.media-service-page .media-section { padding-block: 48px; }
+body.media-service-page .media-flow { background: var(--polish-band); border-block: 1px solid var(--polish-line); }
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--polish-frame-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.media-grid > :is(article, li) {
+  min-width: 0;
+  padding: var(--polish-frame-pad);
+  border: 1px solid var(--polish-frame-line);
+  border-radius: var(--polish-frame-radius);
+  background: #fff;
+  box-shadow: var(--polish-frame-shadow);
+}
+.media-grid > :is(article, li) > span { color: var(--polish-teal); font-size: 13px; font-weight: 700; }
+.media-grid h3 { margin: 6px 0; font-size: 20px; line-height: 1.42; }
+.media-grid p { margin: 0; color: var(--polish-text); font-size: 15px; line-height: 1.75; }
+.media-case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.media-case-grid a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 4px; text-decoration: underline; text-underline-offset: 3px; }
+.media-packages .section-head > p:last-child { margin: 6px 0 0; color: var(--polish-text); }
+.package-controls:not([hidden]) { display: flex; justify-content: flex-end; gap: 8px; margin: -12px 0 8px; }
+.package-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--polish-frame-line);
+  border-radius: var(--polish-frame-radius);
+  background: #fff;
+  color: var(--polish-blue);
+  font: inherit;
+  font-size: 20px;
+}
+.package-controls button:not([aria-disabled="true"]):hover { background: #edf4fa; }
+.package-controls button[aria-disabled="true"] { color: var(--polish-text); opacity: .55; cursor: default; }
+.package-scroll {
+  overflow-x: auto;
+  border: 1px solid var(--polish-frame-line);
+  border-radius: var(--polish-frame-radius);
+  background: #fff;
+  scrollbar-color: #94abc2 #eef4f9;
+}
+.package-scroll:focus-visible { outline: 3px solid var(--polish-blue); outline-offset: 4px; }
+.package-table {
+  width: 100%;
+  min-width: 750px;
+  table-layout: fixed;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: start;
+  line-height: 1.6;
+  color: var(--polish-ink);
+}
+.package-label-col { width: 132px; }
+.package-standard-col { background: #f4f8fc; }
+.package-table :is(th, td) {
+  padding: 13px 16px;
+  border-bottom: 1px solid var(--polish-line);
+  border-inline-end: 1px solid var(--polish-line);
+  vertical-align: top;
+  text-align: start;
+}
+.package-table thead th { background: #edf4fa; font-size: 17px; }
+.package-table thead th:nth-child(4) { background: #deebf8; }
+.package-table tr > :first-child {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 1;
+  background: #f0f5f9;
+  font-size: 14px;
+}
+.package-table tr > :last-child { border-inline-end: 0; }
+.package-table tbody tr:last-child > * { border-bottom: 0; }
+.package-table td { color: var(--polish-text); font-size: 14px; }
+.package-table td b { color: var(--polish-ink); }
+.package-table small { display: block; color: var(--polish-text); font-size: 12px; font-weight: 400; }
+.package-price { display: block; color: var(--polish-blue); font-size: 24px; line-height: 1.25; font-variant-numeric: tabular-nums; }
+.package-table td .package-yearly { color: var(--polish-blue); font-size: 17px; font-variant-numeric: tabular-nums; }
+.package-na { color: #6a7b89; }
+.package-foot {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 24px;
+  margin-top: 16px;
+}
+.package-foot p { margin: 0 0 4px; color: var(--polish-text); font-size: 14px; line-height: 1.75; }
+.package-foot strong { color: var(--polish-ink); }
+@media (max-width: 760px) {
+  body.media-service-page .media-section { padding-block: 32px; }
+  .media-crumb { margin-bottom: 12px; }
+  .package-table { min-width: 690px; }
+  .package-label-col { width: 94px; }
+  .package-table :is(th, td) { padding: 11px; }
+  .package-table thead th { font-size: 15px; }
+  .package-price { font-size: 22px; }
+}
+@media (max-width: 620px) {
+  .media-grid { grid-template-columns: minmax(0, 1fr); }
+}
