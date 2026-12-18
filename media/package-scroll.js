@@ -1,4 +1,8 @@
 (() => {
+  const inquiry = document.getElementById("geo-media-inquiry");
+  if (inquiry && location.protocol === "file:") {
+    inquiry.href = "../zhengtian-media/site/index.html#media-inquiry";
+  }
   const comparison = document.getElementById("package-comparison");
   const controls = document.querySelector(".package-controls");
   const table = comparison?.querySelector("table");
